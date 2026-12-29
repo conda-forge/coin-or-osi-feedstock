@@ -59,7 +59,13 @@ tests:
       include:
         - coin/OsiConfig.h
       lib:
-        - Osi
+        - if: unix
+          then:
+            - Osi
+      files:
+        - if: win
+          then:
+            - Library/lib/libOsi.lib
 
 about:
   homepage: https://github.com/coin-or/Osi
