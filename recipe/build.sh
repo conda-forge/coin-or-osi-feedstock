@@ -36,3 +36,12 @@ make -j "${CPU_COUNT}"
 #fi
 
 make install
+
+# osi_addlibs.txt mixes a backslash prefix (from `$(CYGPATH_W) @abs_lib_dir@`
+# in the MSVC install hook) with forward-slash paths (from the --with-blas-lib
+# mkl_rt.lib path in COINUTILSLIB_LIBS_INSTALLED). rattler-build rejects files
+# containing the build prefix in both forms, so normalize to forward slashes.
+if [[ "${target_platform}" == win-* ]]; then
+  sed -i 's|\\|/|g' "${USE_PREFIX}/share/coin/doc/Osi/osi_addlibs.txt"
+fi
+
